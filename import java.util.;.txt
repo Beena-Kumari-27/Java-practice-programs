@@ -1,0 +1,80 @@
+import java.util.*;
+
+public class CountPress {
+
+    // Helper function to check if a point is inside the polygon using ray-casting algorithm
+    public static boolean isInsidePolygon(int x, int y, int[][] polygon) {
+        int n = polygon.length;
+        int count = 0;
+        for (int i = 0; i < n; i++) {
+            int j = (i + 1) % n;
+            if (y > Math.min(polygon[i][1], polygon[j][1]) && y <= Math.max(polygon[i][1], polygon[j][1])) {
+                if (x <= Math.max(polygon[i][0], polygon[j][0])) {
+                    if (polygon[i][1] != polygon[j][1]) {
+                        double xinters = (y - polygon[i][1]) * (polygon[j][0] - polygon[i][0]) / (polygon[j][1] - polygon[i][1]) + polygon[i][0];
+                        if (polygon[i][0] == polygon[j][0] || x <= xinters) {
+                            count++;
+                        }
+                    }
+                }
+            }
+        }
+        return (count % 2 != 0);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Read number of vertices
+        int N = scanner.nextInt();
+        
+        // Read the vertices of the wall
+        int[][] polygon = new int[N][2];
+        for (int i = 0; i < N; i++) {
+            polygon[i][0] = scanner.nextInt();
+            polygon[i][1] = scanner.nextInt();
+        }
+
+        // Read the size of the brush (M)
+        int M = scanner.nextInt();
+
+        // Determine the bounding box of the polygon
+        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;
+        for (int i = 0; i < N; i++) {
+            minX = Math.min(minX, polygon[i][0]);
+            minY = Math.min(minY, polygon[i][1]);
+            maxX = Math.max(maxX, polygon[i][0]);
+            maxY = Math.max(maxY, polygon[i][1]);
+        }
+
+        // Start grid coverage calculation
+        int pressCount = 0;
+        
+        // Traverse through the grid that covers the bounding box
+        for (int x = minX; x < maxX; x += M) {
+            for (int y = minY; y < maxY; y += M) {
+                // Check if the MxM brush would overlap with the polygon
+                boolean overlaps = false;
+                for (int i = x; i < x + M && i < maxX; i++) {
+                    for (int j = y; j < y + M && j < maxY; j++) {
+                        if (isInsidePolygon(i, j, polygon)) {
+                            overlaps = true;
+                            break;
+                        }
+                    }
+                    if (overlaps) {
+                        break;
+                    }
+                }
+                if (overlaps) {
+                    pressCount++;
+                }
+            }
+        }
+
+        // Output the minimum number of presses required
+        System.out.println(pressCount);
+        
+        scanner.close();
+    }
+}

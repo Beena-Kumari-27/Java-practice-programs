@@ -1,0 +1,11 @@
+//find sum of n natural numbers using 2 variables only
+int n=5;
+int sum=0;
+for(;n>=1;n--){
+sum+=n;
+===================
+prime number
+int i=5
+Boolean flag=true;
+for(i=2;i<n/2;i++){
+

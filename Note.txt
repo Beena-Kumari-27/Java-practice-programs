@@ -1,0 +1,323 @@
+Note :
+abstract class must start with an abstaract keyword similar to abstract method 
+abstract class can have both abstract as well as normal methods(concrete methods)
+for abstract classes we cannot create an object,or instansiated we need to extend 
+
+=============================================
+INTERFACE:
+
+interface:
+--->A special class which uses abstract method 
+Note: no normal methods (CONCRETE)/Constructors
+--->replaces class keyword with "interface" 
+--->by def every method is abstract(so need not use this keyword---optional
+--->every method is PUBLIC by default
+--->Intefaces can't be instantiated(no object creation)
+--->Interfaces must be implemented by "implements".
+--->A class can implement more than one interface.(MULTIPLE INHERITANCE)
+--->When a class implements Interface ,it must override all its abstract methods with PUBLIC access specifier only  as it becomes 
+    DEFAULT when no given in a CLASS.
+--->Interfaces do not have any instance variables.
+--->Interface can only have PUBLIC STATIC FINAL Variables and must assign a value.
+=============================================
+MULTITASKING:
+doing more than ONE TASK parallely(at a time)
+1)Process- based
+2)Thread-based
+
+Thread: A small independtly executing block of code,runs parallely with the main execution(thread)
+a part of the main thread
+INSIDE  one program ,multiple execution happen simultaneously/parallely.
+--->Threads are special,as they have a LIFE-CYCLE:
+1)BORN STATE: when thread object is created
+
+2)READY-TO-RUN STATE:when you start the thread using internal start()--->calls run() automatically
+
+3)RUNNING:after the thread started ,after few seconds,the thread starts running automatically by calling run() internally
+
+4)BLOCKED: running thread can be blocked or paused using I/O operations or sleep(1000)
+
+
+5)DEAD:when the thread execution(run() code) is over ,the thread will call destroy() automatically andt it's DEAD NOW
+
+
+
+Threads can be created in 2 ways in java:
+1)extends  Thread class
+2)implements Runnable interface
+
+Steps to create a thread using thread class:
+
+Define your class by extending thread class
+Override the public void  run() with your logic
+create object of thread class in main
+call a start on your thread object.
+
+Steps to create thread class using Runnable interface
+1)define a class by implementing runnable interface having public void run method only.
+2)override public void run with your logic like print 56 to 90 with apause of 1 sec
+3)create an object of this runnable class
+4)create an object of predefined thread class by passing your runnable object to it as argument.
+5)start this thread object by calling start method which internally calls your run () method.
+
+
+example:
+
+class Numthread implements Runnable{
+public void run(){
+for(char i=56;i<91;i++){
+System.out.println(i);
+try{
+sleep(1000);
+}
+catch(Exception e){
+
+
+}
+}
+}
+public static void main(String args[]){
+
+
+
+
+}
+==============================================================
+Threads are asynchronous(execution parallelly at same time ) in nature.
+
+SYNCHRONISATION OF THREADS
+
+Accquiring a lock(holding or reserving ) on a resource that must be an object only for a particular period of time during which the resource cannot be shared to any other threads which also has access to the same resource.
+As the threads are asynchronous in nature,if we share any resource to the threads ,they share it randomly and use it.
+Synchronisation :Resource is used by only one thread at a time ,even though the resource is shared to all threads.
+Unless one thread finishes reading another thread cant read the SAME BOOK.
+Synchrinisation is achieved in two ways:
+1)block level on a particular object(synchronise a block)
+2)method level inside a class(synchronise a method)
+
+
+
+Synchronising a block of code
+
+
+DAEMON THREAD: A thread which runs as a background process starting from THE MAIN thread beginning ,ann automatically terminates when  main thread execution its execution.
+Daemon thread's life is purely dependent on  the main thread
+Note :all the threads are by default NOT Daemon  threads as they have their own independent life.
+
+
+===============================
+JOINING THREADS:
+Threads run generally PARALLELY.
+To make them run SYNCHRONOUSLY(one after the other):
+a)synchronise the threads
+or
+b)join one thread after another.
+
+
+Syntac:t1.start();
+t1.join();
+t2.start();
+main()
+t1----->t2---> t1.start()----t1.join()-----t2.start().(ones t1 runs completely only then join() is called by t1).
+A thread will call a join method only after it finishes its's run method completely.Till that time it's execution is happening the thread is in waiting mode.
+When a thread calls join there is a interrupted exception warning which you must handle with try and catch
+
+
+
+//steps for deadlock
+1)write book class with a read method to read content
+2)define library class-with 2 book objects.
+3)name of book 1 is phy 2 nd is chem.
+4)define a student 1class with one library variable construct this library using a constructor with argument.
+5)make the student as thread ovveride run inside run 
+a)synchronise library's book one.
+b)read the book one.
+c)after one sec pause synchronise library second book also.
+d)release book2's lock and then book1's lock.
+6)define another student class with exact opposite code od student 1 class .
+7)write a main class with main method:
+  create a library class object
+  take one student of student1 class.
+  take object2 of student2 class by passing same library to both the students.
+Start both the students.
+======================================================================================
+Exception Handling
+ 
+                                                         THROWABLE CLASS(Base of all Exceptions)
+
+
+
+                               exceptions                                                            errors
+
+                 checked                    unchecked
+     InterruptedException                    runtime exception                                     outofmemoryerror
+     FilenotfoundException                   arrayindexoutofbounds                                 classDefnotfounderror
+     IOException
+     SQL Exception                          
+
+
+throwable class has 2 methods :
+1)getMessage();
+2)printStackTrace();
+
+
+//UNCHECKED EXCEPTION
+class Ex{
+public static void main(String args[]){
+int a[]={1,2,3}
+System.out.println("Program started");
+try{
+System.out.println(a[5]);
+}
+catch(ArrayIndexOutOfBoundsException e){
+System.out.println(e);
+System.out.println(e.getMessage());
+System.out.println(e.printStackTrace());
+}
+System.out.println("Program Ended");
+}
+
+
+//CHECKED EXCEPTION
+
+class Ex2{
+
+public static void main(String args[]){
+System.out.println("Program started");
+
+
+Unchecked or runtime Exceptions:
+1)ArrayIndexOutOfBoundsException
+int ar[]={1,1,4,4};
+sop(ar[5]);
+
+2)Number Format Execption
+int n1=Integer.parseInt("123");
+int n2=Integer.parseInt("abc");
+
+
+3)NullPointerException
+String name=null;
+sop(name.length());
+
+
+4)Book b
+b.read() no  book object,cant read()
+
+5)ClassCastException:conversion of Parent to child type
+
+classp{}
+class C extends P{}
+con=new c()://CANT CONVERT C TO P TYPE
+P ob2=p new();//COrrect
+
+======================================================
+Error:
+StackOverFlowError
+void f1(){
+f1
+}// infinite loop
+
+=======================================================
+try,catch,finally,throw,throws
+try: a block of code where exception is expected
+try{
+line 1;
+line 2;
+
+}
+
+2)catch: Its a method which takes Exception as an input
+catch(Exception e)
+{
+}
+Exception is the General/Parent to every Exception
+it can take all types of exception as its a parent to all types  
+Exception e=(Exception)new Arithmetic Exception
+
+try{
+int a=5/0;
+int ar[]=new int[-5];
+intv ay[]=null;
+System.out.println(ar.length);
+
+}
+catch(Exception e){
+System.out.println(e);
+}
+catch(NullPointerException|ArithmeticException|Exception e){
+
+}
+
+
+
+A try with multiple exceptions can be followed by multiple exception or can be followed by multiple catch with all specific error messages last must be given given as general exception can never be given as the first one.
+
+
+try
+{
+
+
+}
+finally: ablock which always execute if even if the exception occurs or does not occur handled or not handlelled but finally will always exexcute.
+When we dont have a handler for error we should just quit by executing important statements of the finally block.
+{
+
+throw:It is used to throw an exception Manually at user choice of code.
+Mostly used with USER-DEFINED EXCEPTIONS.
+Syntax:
+throw new InsufficientFundsException();
+throw new InvalidAgeExceptions();
+
+
+Steps to throw an exception:
+Define a class with invalid Ageexception by extending 
+
+throws: it is used to give a list of Exception class names of checked type inside a function which are not handled using any try catch,beside the function signature.
+--->throws is given beside the function signature
+--->only classnames 
+
+
+
+===================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+

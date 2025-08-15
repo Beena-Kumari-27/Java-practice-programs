@@ -1,0 +1,19 @@
+                                                                                 ***NOTES***
+
+
+display the employee id whose salary is equal to the minimum salary of department n0 80
+
+
+Answer:
+SELECT employee_id
+FROM employees
+WHERE salary=
+              (SELECT  MIN(salary)
+               FROM employees
+               WHERE department_id=80);
+================================================
+DISPLAY EMPLOYEE_ID WHO ARE WORKING IN THE SAME DEPARTMENT IN WHICH EMPLOYEE WITH ID 100 is working
+
+SELECT employee_id
+FROM employees
+WHERE dept_id=
